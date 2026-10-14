@@ -115,3 +115,11 @@ If a tool returns `Invalid MCP request metadata`:
 - Do not consume the rest of the session investigating or retrying this error. Report the blocker and preserve the user's remaining token allowance.
 - Do not resume MCP work in the affected conversation unless the user explicitly requests another attempt. Recommend using a new conversation or waiting for a publicly documented fix.
 - Handle explicit authentication, permission, rate-limit, context-limit, and quota errors according to their actual messages; do not classify those distinct errors as MCP metadata failures.
+
+## ZIP build artifact retention
+
+- Keep only the five newest available successful install/source ZIP artifacts in this repository, ordered by creation time (five builds, even when version numbers repeat). Automatically delete older ZIPs and artifacts from failed/cancelled ZIP builds after completion. Preserve artifacts from active runs.
+- Maintain automatic GitHub Actions cleanup whenever a ZIP artifact upload workflow exists or is added. Keep cleanup limited to the repository's install/source ZIP workflows and their known artifact names; retain related screenshots only for retained builds. Paginate artifact listings and verify completed run outcomes before deletion.
+- This policy concerns GitHub Actions build artifacts. Do not delete source code, commit history, tags, GitHub Releases, Docker images, personal backups, or unrelated artifacts. Users archive downloaded versions locally.
+- Add the policy to future ZIP workflows; do not add ZIP builds to projects that do not use them. Agent-instruction/CI maintenance changes alone do not require application version bumps or manual application builds.
+- Confirm cleanup succeeds. Report quota blockers honestly: account-wide storage and delayed GitHub usage recalculation can still block uploads.
