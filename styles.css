@@ -1,4 +1,4 @@
-.cm-heading-marker {
+.cm-line > .cm-heading-marker {
   --lapel-overlay-offset: 0.55rem;
   position: absolute;
   right: calc(100% + var(--lapel-overlay-offset));
@@ -13,8 +13,11 @@
   padding: 0.08em 0.25em;
   border-radius: var(--radius-s);
   box-sizing: border-box;
-  font-size: var(--font-smallest);
-  line-height: 1.25;
+  /* Keep marker geometry independent of heading size, italics and indent. */
+  font: 500 12px/1.25 var(--font-interface, sans-serif);
+  font-variant-numeric: tabular-nums;
+  text-indent: 0;
+  text-align: center;
   letter-spacing: 0.015em;
   color: var(--text-faint);
   background: var(--lapel-overlay-background, var(--background-primary));
@@ -42,18 +45,20 @@
 .cm-heading-marker[data-level="5"] { --heading-marker: "H5"; }
 .cm-heading-marker[data-level="6"] { --heading-marker: "H6"; }
 
-.cm-heading-marker::before {
+.cm-line > .cm-heading-marker::before {
+  font: inherit;
+  text-indent: 0;
   content: var(--heading-marker);
 }
 
 /* Mobile/Android: keep the marker easy to tap without reserving a gutter column. */
-.is-mobile .cm-heading-marker {
+.is-mobile .cm-line > .cm-heading-marker {
   --lapel-overlay-offset: 0.35rem;
   min-width: 2.4em;
   padding: 0.16em 0.3em;
 }
 
 /* Embedded table editors have very little horizontal room; hide overlays there. */
-.table-cell-wrapper .cm-heading-marker {
+.table-cell-wrapper .cm-line > .cm-heading-marker {
   display: none;
 }

@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## 0.1.11 (2026-12-29)
+
+* Keep H1–H6 markers the same size and alignment regardless of heading typography or indentation. The marker size slider still scales all levels together.
+
 ## [0.1.10](https://github.com/liamcain/obsidian-lapel/compare/0.1.9...0.1.10) (2026-05-12)
 
 ### [0.1.9](https://github.com/liamcain/obsidian-lapel/compare/0.1.8...0.1.9) (2026-05-12)
